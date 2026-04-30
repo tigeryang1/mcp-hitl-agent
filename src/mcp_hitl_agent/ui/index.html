@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP HITL Recovery Agent Console</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LangGraph + MCP</p>
+        <h1>Retry loops for tool failures. Human approval for destructive actions.</h1>
+        <p class="lede">This console lets you trigger read, search, delete, and database update flows, then inspect the retry reflection trail, tool history, and approval packet.</p>
+      </div>
+      <div class="hero-card">
+        <span>Demo Modes</span>
+        <strong>Recover, Clarify, Approve</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel compose">
+        <div class="panel-head">
+          <h2>Prompt Runner</h2>
+          <button id="loadExampleBtn" class="ghost">Load Example</button>
+        </div>
+
+        <label>
+          Example Prompt
+          <select id="exampleSelect"></select>
+        </label>
+
+        <div class="grid two">
+          <label>
+            Thread ID
+            <input id="threadId" value="demo-ui-1">
+          </label>
+          <label>
+            Status
+            <input id="phaseView" value="idle" disabled>
+          </label>
+        </div>
+
+        <label>
+          Prompt
+          <textarea id="prompt" rows="8">Read the onboarding guide</textarea>
+        </label>
+
+        <div class="action-row">
+          <button id="runBtn" class="primary">Run Agent</button>
+          <button id="refreshBtn" class="ghost">Refresh State</button>
+        </div>
+      </div>
+
+      <div class="panel outcome">
+        <div class="panel-head">
+          <h2>Outcome</h2>
+        </div>
+        <div id="summaryCard" class="summary-card empty">Run a prompt to inspect the workflow.</div>
+        <pre id="responseJson" class="json-view"></pre>
+      </div>
+    </section>
+
+    <section class="workspace secondary">
+      <div class="panel review">
+        <div class="panel-head">
+          <h2>Approval Gate</h2>
+        </div>
+        <div id="reviewCard" class="summary-card empty">No pending approval.</div>
+        <div class="action-row">
+          <button id="approveBtn" class="approve" disabled>Approve</button>
+          <button id="rejectBtn" class="reject" disabled>Reject</button>
+        </div>
+      </div>
+
+      <div class="panel state">
+        <div class="panel-head">
+          <h2>State Trace</h2>
+        </div>
+        <pre id="stateJson" class="json-view"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+:root {
+  --bg: #f2f5f7;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-strong: #ffffff;
+  --ink: #18242c;
+  --muted: #5f7281;
+  --line: #d6dde4;
+  --accent: #0c6c66;
+  --accent-2: #ea8a3a;
+  --danger: #af3c31;
+  --shadow: 0 20px 45px rgba(25, 40, 54, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(234, 138, 58, 0.18), transparent 28%),
+    radial-gradient(circle at top left, rgba(12, 108, 102, 0.14), transparent 30%),
+    linear-gradient(180deg, #f8fafb 0%, var(--bg) 100%);
+}
+
+.shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+.hero,
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.hero {
+  grid-template-columns: 2fr 1fr;
+  margin-bottom: 18px;
+}
+
+.hero-copy,
+.hero-card,
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(214, 221, 228, 0.95);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero-copy h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero-card {
+  padding: 26px;
+  background: linear-gradient(160deg, #0e7470, #0b5157);
+  color: #eef7f7;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.hero-card span {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+.hero-card strong {
+  margin-top: 10px;
+  font-size: 2rem;
+}
+
+.workspace {
+  grid-template-columns: 1.02fr 1fr;
+}
+
+.workspace.secondary {
+  margin-top: 18px;
+}
+
+.panel { padding: 20px; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  color: var(--ink);
+}
+
+input:disabled {
+  background: #f0f4f6;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.grid.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+button:hover { transform: translateY(-1px); }
+button:disabled { cursor: not-allowed; opacity: 0.5; transform: none; }
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), #0a4f4d);
+  color: #fff;
+  font-weight: 700;
+}
+
+.ghost {
+  background: #eaf0f3;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.approve {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.reject {
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+}
+
+.summary-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel-strong);
+  min-height: 130px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.summary-card.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.summary-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+}
+
+.summary-card p {
+  margin: 8px 0;
+  line-height: 1.55;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e7eef0;
+  color: #4d6570;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.json-view {
+  margin: 0;
+  min-height: 240px;
+  padding: 16px;
+  overflow: auto;
+  border-radius: 18px;
+  background: #152027;
+  color: #ecf6f7;
+  font: 0.84rem/1.55 Consolas, monospace;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
